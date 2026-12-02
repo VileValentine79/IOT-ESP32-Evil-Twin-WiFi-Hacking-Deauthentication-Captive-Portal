@@ -140,3 +140,30 @@ ESP32, Evil Twin, WiFi Hacking, Deauthentication, Captive Portal, HTML, CSS, Jav
 ```
 
 ---
+## Edison Martinez : NOTES FOR CSN150
+
+### Equipment Used
+* ESP32-CAM module (AI-Thinker)
+* USB-to-TTL serial adapter (3.3V) and jumper wires
+* Existing Wi-Fi router with internet access (lab test network)
+* Test client device and computer for flashing/serial monitoring
+
+### Tools used: Arduino, GPTx, etc...
+* Arduino IDE (with ESP32 board support and Serial Monitor)
+* Git / GitHub (forked repository and `README.md` editor)
+* AI assistant (GPT / LLM) for troubleshooting and documentation
+
+### Steps I Followed:
+1. Forked `https://github.com/aadesh0706/IOT-ESP32-Evil-Twin-WiFi-Hacking-Deauthentication-Captive-Portal` and opened `README.md` to edit.
+2. Configured the ESP32-CAM firmware to emulate the target Wi-Fi network while connecting to an existing Wi-Fi network for internet access.
+3. Flashed the ESP32-CAM using a USB-to-TTL adapter, verified operation in the Serial Monitor, and connected a test client.
+4. Appended these CSN150 notes to `README.md` without removing the original repository documentation.
+
+### Problems / Solutions:
+* **Problem:** Flashing or serial output on the ESP32-CAM failed on the first attempt.  
+  **Solution:** Checked `GPIO 0` to `GND` boot-mode wiring, `TX`/`RX` connections, COM port selection, and the `115200` baud rate in the Serial Monitor.
+* **Problem:** Getting both the emulated SSID and upstream internet connectivity working together cleanly.  
+  **Solution:** Verified station (`STA`) connection to the upstream router alongside the access point (`AP`) configuration and tested with a client device.
+
+### Final Report:
+In this CSN150 lab, I forked the reference repository and worked through setting up an ESP32-CAM evil twin alongside an existing Wi-Fi connection. Documenting the hardware wiring, flashing process, and troubleshooting steps reinforced how evil-twin access points operate and why strong authentication, certificate verification, and rogue AP monitoring are essential.
